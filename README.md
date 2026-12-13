@@ -166,14 +166,3 @@ The design decision that helped most was keeping two fields in the token, the ty
 
 The 42 minishell subject. The bash reference manual, which I used mostly for parsing rules, how quotes interact with expansion, what counts as a syntax error, and the exact wording of error messages. The GNU readline documentation. The man pages for fork, execve, and dup2, which I read for context on the execution side. A few articles about writing a shell in C, which I read before starting. And a lot of discussions with peers at 42 about token design, AST shape, and heredoc ordering.
 
-### How AI was used
-
-I used AI as a learning and debugging tool, not as a code generator. Every line in the parsing files was written, tested, and can be explained by me. My teammate can say the same about the execution files.
-
-I used it mainly for three things. First, to understand specific bash behaviors when the manual was not clear enough on its own, like how quotes interact with expansion or why quoted heredoc delimiters disable it. I always verified the answer by running the same input in real bash and comparing.
-
-Second, to debug. When a token was misclassified, or when an unclosed quote made the shell crash, or when the exit status was wrong after a syntax error, I described the symptom and asked for possible causes. I then tested each hypothesis in a small isolated program before touching the parser.
-
-Third, to help me write this README in a way that reads clearly. The technical content, the design decisions, and the descriptions of the code are mine.
-
-I followed the 42 rules carefully. No AI generated code was committed. I can defend every function I wrote, and my teammate can defend every function they wrote. During the defense we are both ready to walk through the parser, the AST, the expansion rules, or the heredoc logic and explain why each choice was made, not just what it does.
